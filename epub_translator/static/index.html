@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPUB Translator</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+  #drop { display: block; border: 2px dashed #888; border-radius: 12px; padding: 32px; text-align: center; cursor: pointer; }
+  #drop.over { border-color: #4a7dff; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 16px 0; }
+  button, select, a.button { font: inherit; padding: 6px 14px; }
+  progress { width: 100%; height: 18px; }
+  .sample { border-left: 3px solid #4a7dff; padding-left: 12px; margin: 12px 0; }
+  .sample p { margin: 0; } .sample p:first-child { opacity: .6; }
+</style>
+</head>
+<body>
+<h1>EPUB Translator</h1>
+<label id="drop">Drop an .epub here, or click to choose<input id="file" type="file" accept=".epub" hidden></label>
+<div class="row">
+  <label>Translate to <select id="lang"></select></label>
+  <label>AI service <select id="provider">
+    <option value="gemini">Gemini (free tier)</option>
+    <option value="claude">Claude (paid)</option>
+  </select></label>
+  <label><input id="compare" type="checkbox"> Compare Google/Microsoft drafts</label>
+  <label><input id="demo" type="checkbox"> Practice run (no translation, no API key)</label>
+</div>
+<div class="row">
+  <button id="start" disabled>Translate</button>
+  <button id="cancel" hidden>Cancel</button>
+  <a id="download" class="button" hidden>Download translated book</a>
+  <a id="glossary" class="button" hidden>Download glossary</a>
+</div>
+<progress id="bar" max="1" value="0" hidden></progress>
+<p id="status" role="status"></p>
+<div id="samples"></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
